@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T06:49:42Z",
+  "updated_at": "2026-11-30T07:09:23Z",
   "characters": [
     {
       "killer": "Julio Warrior",
@@ -246,27 +246,6 @@
             }
           ],
           "reason": "Died at Level 388 by orclops bloodbreaker. Assisted by Dillon Duenodefirmera, Retrorandom Guy Dillon and Ohellnaw."
-        },
-        {
-          "victim": "Rodryk Style",
-          "victim_level": 478,
-          "frag": true,
-          "position": 1,
-          "assist": false,
-          "time": "2026-10-31T06:51:30Z",
-          "time_unix": 1793429490,
-          "killers": [
-            {
-              "name": "Ohellnaw",
-              "player": true
-            },
-            {
-              "name": "grimeleech",
-              "player": false
-            }
-          ],
-          "assists": [],
-          "reason": "Killed at Level 478 by Ohellnaw and grimeleech."
         }
       ]
     }
