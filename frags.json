@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T00:29:37Z",
+  "updated_at": "2026-12-02T00:49:20Z",
   "characters": [
     {
       "killer": "Julio Warrior",
@@ -186,36 +186,6 @@
             }
           ],
           "reason": "Killed at Level 438 by Dillon Duenodefirmera and Ohellnaw. Assisted by Siophrenic."
-        },
-        {
-          "victim": "El Marino Loko",
-          "victim_level": 387,
-          "frag": false,
-          "position": null,
-          "assist": true,
-          "time": "2026-11-02T00:35:09Z",
-          "time_unix": 1793579709,
-          "killers": [
-            {
-              "name": "Siophrenic",
-              "player": true
-            }
-          ],
-          "assists": [
-            {
-              "name": "Dillon Duenodefirmera",
-              "player": true
-            },
-            {
-              "name": "Retrorandom Guy Dillon",
-              "player": true
-            },
-            {
-              "name": "Ohellnaw",
-              "player": true
-            }
-          ],
-          "reason": "Killed at Level 387 by Siophrenic. Assisted by Dillon Duenodefirmera, Retrorandom Guy Dillon and Ohellnaw."
         }
       ]
     }
