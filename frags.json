@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T01:29:35Z",
+  "updated_at": "2026-12-02T01:49:47Z",
   "characters": [
     {
       "killer": "Julio Warrior",
@@ -100,36 +100,6 @@
             }
           ],
           "reason": "Killed at Level 384 by Curly Moe and brinebrute inferniarch. Assisted by Shallteear and Ohellnaw."
-        },
-        {
-          "victim": "El Marino Loko",
-          "victim_level": 385,
-          "frag": false,
-          "position": null,
-          "assist": true,
-          "time": "2026-11-02T01:42:46Z",
-          "time_unix": 1793583766,
-          "killers": [
-            {
-              "name": "Siophrenic",
-              "player": true
-            }
-          ],
-          "assists": [
-            {
-              "name": "Dillon Duenodefirmera",
-              "player": true
-            },
-            {
-              "name": "Retrorandom Guy Dillon",
-              "player": true
-            },
-            {
-              "name": "Ohellnaw",
-              "player": true
-            }
-          ],
-          "reason": "Killed at Level 385 by Siophrenic. Assisted by Dillon Duenodefirmera, Retrorandom Guy Dillon and Ohellnaw."
         }
       ]
     }
