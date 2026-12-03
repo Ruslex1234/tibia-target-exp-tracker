@@ -2,11 +2,11 @@
   "Julio Warrior": {
     "name": "Julio Warrior",
     "world": "Quelibra",
-    "experience": 15911077785,
-    "level": 986,
+    "experience": 15928596898,
+    "level": 987,
     "vocation": "Elite Knight",
     "rank": 314,
-    "last_updated": "2026-12-03 08:27:50 UTC"
+    "last_updated": "2026-12-03 08:47:52 UTC"
   },
   "Psycho Barbie": {
     "name": "Psycho Barbie",
@@ -15,7 +15,7 @@
     "level": 406,
     "vocation": "Elder Druid",
     "rank": 580,
-    "last_updated": "2026-12-03 08:27:56 UTC"
+    "last_updated": "2026-12-03 08:47:59 UTC"
   },
   "Kuroashii": {
     "name": "Kuroashii",
@@ -24,7 +24,7 @@
     "level": 573,
     "vocation": "Knight",
     "rank": 242,
-    "last_updated": "2026-12-03 08:27:56 UTC"
+    "last_updated": "2026-12-03 08:47:59 UTC"
   },
   "Ohellnaw": {
     "name": "Ohellnaw",
@@ -33,6 +33,6 @@
     "level": 975,
     "vocation": "Royal Paladin",
     "rank": 40,
-    "last_updated": "2026-12-03 08:27:57 UTC"
+    "last_updated": "2026-12-03 08:48:00 UTC"
   }
 }
