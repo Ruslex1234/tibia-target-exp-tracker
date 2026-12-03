@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T12:29:26Z",
+  "updated_at": "2026-12-03T12:49:50Z",
   "characters": [
     {
       "killer": "Julio Warrior",
@@ -40,66 +40,6 @@
           ],
           "assists": [],
           "reason": "Killed at Level 385 by Ohellnaw and orclops bloodbreaker."
-        },
-        {
-          "victim": "Amm Sky",
-          "victim_level": 374,
-          "frag": true,
-          "position": 2,
-          "assist": false,
-          "time": "2026-11-03T12:46:09Z",
-          "time_unix": 1793709969,
-          "killers": [
-            {
-              "name": "Amm Sky",
-              "player": true
-            },
-            {
-              "name": "Ohellnaw",
-              "player": true
-            },
-            {
-              "name": "spellreaper inferniarch",
-              "player": false
-            }
-          ],
-          "assists": [
-            {
-              "name": "Shallteear",
-              "player": true
-            }
-          ],
-          "reason": "Killed at Level 374 by Amm Sky, Ohellnaw and spellreaper inferniarch. Assisted by Shallteear."
-        },
-        {
-          "victim": "Curly Moe",
-          "victim_level": 384,
-          "frag": false,
-          "position": null,
-          "assist": true,
-          "time": "2026-11-03T12:32:34Z",
-          "time_unix": 1793709154,
-          "killers": [
-            {
-              "name": "Curly Moe",
-              "player": true
-            },
-            {
-              "name": "brinebrute inferniarch",
-              "player": false
-            }
-          ],
-          "assists": [
-            {
-              "name": "Shallteear",
-              "player": true
-            },
-            {
-              "name": "Ohellnaw",
-              "player": true
-            }
-          ],
-          "reason": "Killed at Level 384 by Curly Moe and brinebrute inferniarch. Assisted by Shallteear and Ohellnaw."
         }
       ]
     }
