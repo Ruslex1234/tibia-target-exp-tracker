@@ -5,8 +5,8 @@
     "experience": 15928596898,
     "level": 987,
     "vocation": "Elite Knight",
-    "rank": 314,
-    "last_updated": "2026-12-03 09:27:51 UTC"
+    "rank": 328,
+    "last_updated": "2026-12-03 09:47:49 UTC"
   },
   "Psycho Barbie": {
     "name": "Psycho Barbie",
@@ -14,8 +14,8 @@
     "experience": 1105738777,
     "level": 406,
     "vocation": "Elder Druid",
-    "rank": 580,
-    "last_updated": "2026-12-03 09:27:58 UTC"
+    "rank": 579,
+    "last_updated": "2026-12-03 09:47:57 UTC"
   },
   "Kuroashii": {
     "name": "Kuroashii",
@@ -23,8 +23,8 @@
     "experience": 3106593391,
     "level": 573,
     "vocation": "Knight",
-    "rank": 242,
-    "last_updated": "2026-12-03 09:27:59 UTC"
+    "rank": 241,
+    "last_updated": "2026-12-03 09:47:57 UTC"
   },
   "Ohellnaw": {
     "name": "Ohellnaw",
@@ -33,6 +33,6 @@
     "level": 975,
     "vocation": "Royal Paladin",
     "rank": 40,
-    "last_updated": "2026-12-03 09:27:59 UTC"
+    "last_updated": "2026-12-03 09:47:58 UTC"
   }
 }
