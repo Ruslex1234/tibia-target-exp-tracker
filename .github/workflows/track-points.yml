@@ -1,0 +1,59 @@
+name: Track Charm and Bounty Points
+
+on:
+  schedule:
+    - cron: "41 10 * * *"   # once a day, 10:41 UTC (after the daily server save)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: track-points
+  cancel-in-progress: false
+
+jobs:
+  track-points:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+
+      - name: Run points tracker
+        env:
+          WEBHOOK: ${{ secrets.WEBHOOK }}
+          WEBHOOK_POINTS: ${{ secrets.WEBHOOK_POINTS }}
+        run: python3 -u track_points.py
+
+      - name: Commit and push points data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          branch="${GITHUB_REF_NAME}"
+          cp points.json "$RUNNER_TEMP/points.json"
+
+          # The exp tracker pushes to the same branch every 20 minutes, so
+          # start each attempt from the remote tip and lay points.json on top.
+          for attempt in 1 2 3 4; do
+            git fetch --depth=1 origin "$branch"
+            git reset --hard "origin/$branch"
+            cp "$RUNNER_TEMP/points.json" points.json
+            if [ -z "$(git status --porcelain -- points.json)" ]; then
+              echo "No changes to points data"
+              exit 0
+            fi
+            git add points.json
+            git commit -q -m "Update points data - $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+            if git push origin "HEAD:$branch"; then
+              echo "Pushed on attempt $attempt"
+              exit 0
+            fi
+            sleep $((2 ** attempt))
+          done
+          echo "Giving up after 4 push attempts"
+          exit 1
