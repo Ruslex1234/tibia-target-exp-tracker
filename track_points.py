@@ -20,7 +20,8 @@ from track_exp import TIBIADATA_API_BASE, character_link, http_json
 CHARACTERS = [n.strip() for n in os.environ.get("POINTS_CHARACTERS", "Monlex").split(",") if n.strip()]
 CATEGORIES = {"charmpoints": "Charm Points", "bountypoints": "Bounty Points"}
 POINTS_JSON_PATH = "points.json"
-WEBHOOK_URL = os.environ.get("WEBHOOK_POINTS") or os.environ.get("WEBHOOK", "")
+# Goes to the trolls channel; never falls back to the target (WEBHOOK) channel
+WEBHOOK_URL = os.environ.get("WEBHOOK_POINTS") or os.environ.get("WEBHOOK_TROLL", "")
 
 # category -> world -> {"entries": [...], "next_page": int, "total_pages": int|None}
 _cache: Dict = {}

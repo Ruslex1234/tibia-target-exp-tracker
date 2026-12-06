@@ -102,7 +102,7 @@ Each run rebuilds `frags.json` from scratch, with one list per character in `ale
 - Only after a world hit does it check the global list (`world = all`), stopping as soon as a page drops below the character's points, since nobody outside their world's top 1000 can be in the global top 1000
 - **Silent** while the character is on no world highscore, and on any run where nothing changed
 - When points or a rank change, one Discord message shows before → after points, the world rank, and the global rank only if the character is (or was) on the global list
-- Posts to the `WEBHOOK_POINTS` secret if set, otherwise `WEBHOOK`
+- Posts to the `WEBHOOK_POINTS` secret if set, otherwise the trolls channel (`WEBHOOK_TROLL`); never to the target channel (`WEBHOOK`)
 - State lives in `points.json`; an API failure keeps the last known data and sends nothing
 
 ### Highscore Lookup
