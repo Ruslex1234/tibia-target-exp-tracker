@@ -94,6 +94,17 @@ Each run rebuilds `frags.json` from scratch, with one list per character in `ale
 
 `frags.html` shows this in the style of tibia.com's tables, with every time converted to the viewer's own timezone. Opened as is, it lists every alert character with how many frags they have left today, this week and this month before reaching the red skull limits (3 in 24 hours, 5 in 7 days, 10 in 30 days), counted back from the moment the page is opened and shown in red at 0; each name opens that character's sub page (`frags.html?char=Ohellnaw`) with Date, Character, Death and Frag columns. It loads `frags.json` from the repo each time it opens, so it never needs rebuilding. Serve it with GitHub Pages (Settings, Pages, deploy from `main`, root).
 
+### Charm and Bounty Points (daily)
+
+`track_points.py` runs once a day (`.github/workflows/track-points.yml`, 10:41 UTC, also runnable by hand) and tracks **Monlex** (change with the `POINTS_CHARACTERS` env var, comma separated) on the `charmpoints` and `bountypoints` highscores.
+
+- Looks the character up in its world's highscores (`/v5/highscores/{world}/{category}/all/{page}`, top 1000)
+- Only after a world hit does it check the global list (`world = all`), stopping as soon as a page drops below the character's points, since nobody outside their world's top 1000 can be in the global top 1000
+- **Silent** while the character is on no world highscore, and on any run where nothing changed
+- When points or a rank change, one Discord message shows before → after points, the world rank, and the global rank only if the character is (or was) on the global list
+- Posts to the `WEBHOOK_POINTS` secret if set, otherwise `WEBHOOK`
+- State lives in `points.json`; an API failure keeps the last known data and sends nothing
+
 ### Highscore Lookup
 
 Each character's world comes from the character API, then the tracker finds them in that world's experience highscores (top 1000). Pages are cached per world, so each page is downloaded at most once per run no matter how many tracked characters share a world. If a lookup fails, the last known data is kept instead of being dropped.
