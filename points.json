@@ -1,0 +1,15 @@
+{
+  "Monlex": {
+    "name": "Monlex",
+    "world": "Lobera",
+    "categories": {
+      "charmpoints": null,
+      "bountypoints": {
+        "value": 961,
+        "server_rank": 696,
+        "global_rank": null
+      }
+    },
+    "last_updated": "2026-12-06 18:52:16 UTC"
+  }
+}
