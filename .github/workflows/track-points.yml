@@ -26,7 +26,7 @@ jobs:
 
       - name: Run points tracker
         env:
-          WEBHOOK: ${{ secrets.WEBHOOK }}
+          WEBHOOK_TROLL: ${{ secrets.WEBHOOK_TROLL }}
           WEBHOOK_POINTS: ${{ secrets.WEBHOOK_POINTS }}
         run: python3 -u track_points.py
 

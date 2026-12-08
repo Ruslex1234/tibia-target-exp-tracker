@@ -20,7 +20,8 @@ from track_exp import TIBIADATA_API_BASE, character_link, http_json
 CHARACTERS = [n.strip() for n in os.environ.get("POINTS_CHARACTERS", "Monlex").split(",") if n.strip()]
 CATEGORIES = {"charmpoints": "Charm Points", "bountypoints": "Bounty Points"}
 POINTS_JSON_PATH = "points.json"
-WEBHOOK_URL = os.environ.get("WEBHOOK_POINTS") or os.environ.get("WEBHOOK", "")
+# Goes to the trolls channel; never falls back to the target (WEBHOOK) channel
+WEBHOOK_URL = os.environ.get("WEBHOOK_POINTS") or os.environ.get("WEBHOOK_TROLL", "")
 
 # category -> world -> {"entries": [...], "next_page": int, "total_pages": int|None}
 _cache: Dict = {}
@@ -89,27 +90,36 @@ def lookup(name: str, world: str) -> Dict:
     return result
 
 
-def rank_text(new: Optional[int], old: Optional[int]) -> str:
-    if not new:
-        return "not ranked"
-    if old and old != new:
-        return f"#{new} ({'↑' if old > new else '↓'}{abs(old - new)})"
-    if not old:
-        return f"#{new} (new)"
-    return f"#{new}"
+def rank_text(old: Optional[int], new: Optional[int]) -> str:
+    """'#720 → #696 (↑24)', 'not ranked → #696'."""
+    before = f"#{old}" if old else "not ranked"
+    after = f"#{new}" if new else "not ranked"
+    text = f"{before} → {after}"
+    if old and new and old != new:
+        text += f" ({'↑' if old > new else '↓'}{abs(old - new)})"
+    return text
+
+
+def points_text(old: Optional[int], new: int) -> str:
+    """'900 → 961 (+61)', 'not ranked → 961'."""
+    if old is None:
+        return f"not ranked → {new:,}"
+    text = f"{old:,} → {new:,}"
+    if old != new:
+        text += f" ({new - old:+,})"
+    return text
 
 
 def build_embed(name: str, world: str, changes: List) -> Dict:
     fields = []
     for category, new, old in changes:
         old = old or {}
-        before = f"{old['value']:,}" if old.get("value") is not None else "not ranked"
-        lines = [f"**Points:** {before} → {new['value']:,}"]
-        if old.get("value") is not None and old["value"] != new["value"]:
-            lines[0] += f" ({new['value'] - old['value']:+,})"
-        lines.append(f"**{world} rank:** {rank_text(new['server_rank'], old.get('server_rank'))}")
+        lines = [
+            f"**{world} Rank:** {rank_text(old.get('server_rank'), new['server_rank'])}",
+            f"**Points:** {points_text(old.get('value'), new['value'])}",
+        ]
         if new.get("global_rank") or old.get("global_rank"):
-            lines.append(f"**Global rank:** {rank_text(new.get('global_rank'), old.get('global_rank'))}")
+            lines.insert(1, f"**Global Rank:** {rank_text(old.get('global_rank'), new.get('global_rank'))}")
         fields.append({"name": CATEGORIES[category], "value": "\n".join(lines), "inline": False})
     return {
         "title": "🏅 Highscore points changed",
