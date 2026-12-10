@@ -6,16 +6,16 @@
     "level": 990,
     "vocation": "Elite Knight",
     "rank": 338,
-    "last_updated": "2026-12-10 22:27:50 UTC"
+    "last_updated": "2026-12-10 22:47:49 UTC"
   },
   "Psycho Barbie": {
     "name": "Psycho Barbie",
     "world": "Firmera",
-    "experience": 1105738777,
+    "experience": 1105739608,
     "level": 406,
     "vocation": "Elder Druid",
     "rank": 583,
-    "last_updated": "2026-12-10 22:27:59 UTC"
+    "last_updated": "2026-12-10 22:47:58 UTC"
   },
   "Kuroashii": {
     "name": "Kuroashii",
@@ -24,7 +24,7 @@
     "level": 573,
     "vocation": "Knight",
     "rank": 243,
-    "last_updated": "2026-12-10 22:28:00 UTC"
+    "last_updated": "2026-12-10 22:47:59 UTC"
   },
   "Ohellnaw": {
     "name": "Ohellnaw",
@@ -33,6 +33,6 @@
     "level": 975,
     "vocation": "Royal Paladin",
     "rank": 40,
-    "last_updated": "2026-12-10 22:28:01 UTC"
+    "last_updated": "2026-12-10 22:48:00 UTC"
   }
 }
